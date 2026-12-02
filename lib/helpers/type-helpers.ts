@@ -52,22 +52,6 @@ export type RecordKeyValue<R> = [RecordKey<R>, RecordValue<R>];
 export type PromiseOrAwaited<T> = Promise<T> | T;
 
 /**
- * Extracts the resolved type from a {@link Promise}.
- * @template P The type of the {@link Promise}.
- * @returns The resolved type of the {@link Promise}.
- */
-export type Awaited<P> = P extends Promise<infer T> ? T : never;
-
-/**
- * Extracts the instance type from a constructor function type.
- * @template T - The constructor function type.
- * @returns The instance type of the constructor function.
- */
-export type InstanceType<T> = T extends new (...args: any[]) => infer R
-  ? R
-  : never;
-
-/**
  * Represents a type that makes all properties of an object and its nested properties readonly.
  * @template T - The type of the object to make readonly.
  */
@@ -86,15 +70,14 @@ export type DeepReadonly<T> = Readonly<{
  * @typeParam T - The type to exclude the promise from.
  * @returns The type without the promise.
  */
-export type NotPromise<T> = T extends Promise<T> ? never : T;
+export type NotPromise<T> = T extends Promise<any> ? never : T;
 
 /**
- * Extracts the function types from a record type.
- * @template R - The record type.
- * @returns The function types of the record.
+ * Keeps only the function-valued properties of an object type.
+ * @template R - The object type.
  */
 export type RemoveValues<R> = {
-  [K in keyof R]: R[K] extends (...args: any[]) => any ? R[K] : never;
+  [K in keyof R as R[K] extends (...args: any[]) => any ? K : never]: R[K];
 };
 
 /**
@@ -102,5 +85,5 @@ export type RemoveValues<R> = {
  * @template T - The object type.
  */
 export type RemoveFunctions<T> = {
-  [K in keyof T]: T[K] extends (...args: any[]) => any ? never : T[K];
+  [K in keyof T as T[K] extends (...args: any[]) => any ? never : K]: T[K];
 };

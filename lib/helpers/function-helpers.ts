@@ -194,9 +194,10 @@ export type Param10<F extends (...args: any) => any> = F extends (
   : never;
 
 /**
- * Extracts the parameter types from a function type.
+ * Extracts the parameter types of a function type as a union.
+ * Use the built-in {@link Parameters} for a tuple.
  * @template F - The function type.
- * @returns An array of parameter types.
+ * @returns A union of the parameter types.
  */
 export type ParamArgs<F extends (...args: any) => any> = F extends (
   ...args: Array<infer P>
@@ -205,9 +206,10 @@ export type ParamArgs<F extends (...args: any) => any> = F extends (
   : never;
 
 /**
- * Extracts the parameter types from a constructor function type.
+ * Extracts the parameter types of a constructor function type as a union.
+ * Use {@link CtorParameters} for a tuple.
  * @template C - The constructor function type.
- * @returns The parameter types of the constructor function.
+ * @returns A union of the constructor parameter types.
  */
 export type CtorParamArgs<C extends new (...args: any) => any> = C extends new (
   ...args: Array<infer P>
@@ -430,7 +432,7 @@ export type Promisify<F extends (...args: any) => any> = (
  */
 export type Unpromisify<F extends (...args: any) => Promise<any>> = (
   ...args: Parameters<F>
-) => ReturnType<F>;
+) => Awaited<ReturnType<F>>;
 
 /**
  * Represents a function that can be either asynchronous or synchronous.

@@ -3,7 +3,8 @@
  * @template A - The array type.
  * @returns The element type of the array.
  */
-export type ArrayElement<A> = A extends Array<infer Element> ? Element : never;
+export type ArrayElement<A> =
+  A extends ReadonlyArray<infer Element> ? Element : never;
 
 /**
  * Represents a type that can be either a single {@link Value} or an {@link Array} of {@link Value}.

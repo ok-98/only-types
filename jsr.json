@@ -1,5 +1,0 @@
-{
-    "name": "@only/types",
-    "version": "0.1.0",
-    "exports": "./lib/only-types.ts"
-}

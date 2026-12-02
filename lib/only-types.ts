@@ -76,9 +76,7 @@ export type {
   PrimitiveNullish,
 } from './helpers/primitive-helpers.ts';
 export type {
-  Awaited,
   DeepReadonly,
-  InstanceType,
   Mutable,
   Nested,
   NotPromise,

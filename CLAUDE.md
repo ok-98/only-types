@@ -1,0 +1,23 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+`only-types` — type-only TypeScript utility library (no runtime code). Published to npm as `only-types`. Package manager: pnpm. Node >= 22.
+
+## Commands
+
+- `pnpm build` — `tsc -p tsconfig.build.json` (type-check, `noEmit`) then `vite build` (emits `dist/` incl. bundled `.d.ts` via `vite-plugin-dts`)
+- `pnpm lint` / `pnpm lint:fix` — oxlint
+- `pnpm cs` — add changeset; `pnpm cs:version` — bump version/CHANGELOG; `pnpm release` — build + publish to npm
+
+Tests are type-level: `lib/only-types.test.ts` (`Expect<Equal<...>>` and `@ts-expect-error`) is checked by `tsc` during `pnpm build` and excluded from the published `.d.ts`. Add a case there when fixing or adding a non-trivial type.
+
+## Architecture
+
+- `lib/helpers/*-helpers.ts` — types grouped by domain (browser/CSS, collection, function, nullish, primitive, string, general type). Each type has a JSDoc comment.
+- `lib/only-types.ts` — single entry point; explicit `export type { ... }` list. **New types must be added here or they are not published.**
+- Imports use `.ts` extensions (`allowImportingTsExtensions`, NodeNext resolution).
+- Re-exports `HttpStatusCode`/`HttpStatusName` from `http-code-util` (runtime dep + peer dep); vite-plugin-dts bundles its types into the output via `bundledPackages`.
+- npm package ships only `dist/**/*.d.ts`.

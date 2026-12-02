@@ -1,5 +1,3 @@
-import { HexCharacter } from './string-helpers.ts';
-
 /**
  * Represents the name of a CSS variable.
  * @typedef {`--${string}`} CssVarName
@@ -51,13 +49,13 @@ export type CssLength<T extends CssLengthType = never> =
   | 'auto'
   | CssBasicValues
   | 0
-  | T extends CssLengthUnits
-  ? `${number}${T}`
-  : T extends string
-    ? CssVar
-    : T extends number
-      ? number
-      : never;
+  | (T extends CssLengthUnits
+      ? `${number}${T}`
+      : T extends string
+        ? CssVar
+        : T extends number
+          ? number
+          : never);
 
 /**
  * Represents a pair of CSS lengths of the same type.
@@ -103,12 +101,10 @@ export type CssSimpleCalcOperation =
 export type CssGenericCalcOperation = `calc(${string})`;
 
 /**
- * Represents a CSS color in hexadecimal format.
- * It can be either a 6-digit hexadecimal color code or a CSS variable.
+ * Represents a CSS color in hexadecimal format (`#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa`).
+ * Digits are not validated: a full hex-digit union exceeds TypeScript's union size limit.
  */
-export type CssColorHex =
-  | `#${HexCharacter}${HexCharacter}${HexCharacter}${HexCharacter[number]}`
-  | `#${CssVar}`;
+export type CssColorHex = `#${string}`;
 
 /**
  * Represents a type that can be either a number, a CSS variable, or a CSS generic calculation operation.

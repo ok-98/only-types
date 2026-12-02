@@ -10,6 +10,4 @@ export type Primitive = number | string | boolean | bigint | symbol;
  * Represents a type that can be either a primitive value (number, string, boolean, bigint, symbol)
  * or null or undefined.
  */
-export type PrimitiveNullish = Optional<
-  number | string | boolean | bigint | symbol
->;
+export type PrimitiveNullish = Optional<Primitive>;
