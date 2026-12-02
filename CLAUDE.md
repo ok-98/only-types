@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-- `pnpm build` — `tsc -p tsconfig.build.json` (type-check, `noEmit`) then `vite build` (emits `dist/` incl. bundled `.d.ts` via `vite-plugin-dts`)
+- `pnpm build` — `tsc -p tsconfig.build.json` (type-check, `noEmit`) then `vite build` (emits `dist/` incl. bundled `.d.ts` via `vite-plugin-dts`). `tsc` is TypeScript 7 (native); `vite-plugin-dts` needs the old JS API, provided by the `@typescript/typescript6` devDependency — don't remove it
 - `pnpm lint` / `pnpm lint:fix` — oxlint
 - `pnpm cs` — add changeset; `pnpm cs:version` — bump version/CHANGELOG; `pnpm release` — build + publish to npm (manual fallback)
 
