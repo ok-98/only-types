@@ -10,7 +10,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - `pnpm build` — `tsc -p tsconfig.build.json` (type-check, `noEmit`) then `vite build` (emits `dist/` incl. bundled `.d.ts` via `vite-plugin-dts`)
 - `pnpm lint` / `pnpm lint:fix` — oxlint
-- `pnpm cs` — add changeset; `pnpm cs:version` — bump version/CHANGELOG; `pnpm release` — build + publish to npm
+- `pnpm cs` — add changeset; `pnpm cs:version` — bump version/CHANGELOG; `pnpm release` — build + publish to npm (manual fallback)
+
+Release flow: `.github/workflows/release.yml` keeps a "Version Packages" PR from pending changesets; merge it, then publish a GitHub release tagged `v<version>` → workflow publishes to npm via trusted publishing (OIDC, no token). Don't rename the workflow file: the npm trusted publisher is bound to `release.yml`.
 
 Tests are type-level: `lib/only-types.test.ts` (`Expect<Equal<...>>` and `@ts-expect-error`) is checked by `tsc` during `pnpm build` and excluded from the published `.d.ts`. Add a case there when fixing or adding a non-trivial type.
 
