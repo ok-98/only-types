@@ -33,12 +33,24 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - uses: changesets/action@a45c4d594aa4e2c509dc14a9f2b3b67ba3780d0d # v1.9.0
+        id: changesets
         with:
           version: pnpm cs:version
           title: 'Version Packages'
           commit: 'Version Packages'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # No pending changesets = the Version Packages PR was merged: tag the new version
+      # so a GitHub release can be created from it.
+      - name: Tag version
+        if: steps.changesets.outputs.hasChangesets == 'false'
+        run: |
+          tag="v$(node -p "require('./package.json').version")"
+          if ! git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            git tag "$tag"
+            git push origin "$tag"
+          fi
 
   # Publishes to npm when a GitHub release is published. Tag must be v<package.json version>.
   publish:
