@@ -6,6 +6,8 @@ import { PromiseOrAwaited } from './type-helpers.ts';
  * @template R The type of the return value.
  * @param value The value of type P to be passed to the function.
  * @returns The result of applying the function to the given value.
+ *
+ * @category Function
  */
 export type SimpleFunction<P, R = void> = (value: P) => R;
 
@@ -13,12 +15,16 @@ export type SimpleFunction<P, R = void> = (value: P) => R;
  * Represents an empty function that takes no arguments and returns a value of type R.
  *
  * @template R - The return type of the function.
+ *
+ * @category Function
  */
 export type EmptyFunction<R = void> = () => R;
 
 /**
  * Represents any function that takes any number of arguments and returns a value of type R.
  * @template R The return type of the function.
+ *
+ * @category Function
  */
 export type AnyFunction<R = void, Args = any> = (...args: Args[]) => R;
 
@@ -26,6 +32,8 @@ export type AnyFunction<R = void, Args = any> = (...args: Args[]) => R;
  * Extracts the first parameter type from a function type.
  * @template F - The function type.
  * @returns The parameter type of the function.
+ *
+ * @category Function
  */
 export type Param<F extends (...args: any) => any> = F extends (
   param: infer P,
@@ -38,6 +46,8 @@ export type Param<F extends (...args: any) => any> = F extends (
  * Extracts the first parameter type from a function type.
  * @template F - The function type.
  * @returns The parameter type of the function.
+ *
+ * @category Function
  */
 export type Param1<F extends (...args: any) => any> = Param<F>;
 
@@ -45,6 +55,8 @@ export type Param1<F extends (...args: any) => any> = Param<F>;
  * Extracts the second parameter type from a function type.
  * @template F - The function type.
  * @returns The parameter type of the function.
+ *
+ * @category Function
  */
 export type Param2<F extends (...args: any) => any> = F extends (
   _0: any,
@@ -57,6 +69,8 @@ export type Param2<F extends (...args: any) => any> = F extends (
  * Extracts the third parameter type from a function type.
  * @template F - The function type.
  * @returns The parameter type of the function.
+ *
+ * @category Function
  */
 export type Param3<F extends (...args: any) => any> = F extends (
   _0: any,
@@ -71,6 +85,8 @@ export type Param3<F extends (...args: any) => any> = F extends (
  * Extracts the fourth parameter type from a function type.
  * @template F - The function type.
  * @returns The parameter type of the function.
+ *
+ * @category Function
  */
 export type Param4<F extends (...args: any) => any> = F extends (
   _0: any,
@@ -86,6 +102,8 @@ export type Param4<F extends (...args: any) => any> = F extends (
  * Extracts the fifth parameter type from a function type.
  * @template F - The function type.
  * @returns The parameter type of the function.
+ *
+ * @category Function
  */
 export type Param5<F extends (...args: any) => any> = F extends (
   _0: any,
@@ -102,6 +120,8 @@ export type Param5<F extends (...args: any) => any> = F extends (
  * Extracts the sixth parameter type from a function type.
  * @template F - The function type.
  * @returns The parameter type of the function.
+ *
+ * @category Function
  */
 export type Param6<F extends (...args: any) => any> = F extends (
   _0: any,
@@ -119,6 +139,8 @@ export type Param6<F extends (...args: any) => any> = F extends (
  * Extracts the seventh parameter type from a function type.
  * @template F - The function type.
  * @returns The parameter type of the function.
+ *
+ * @category Function
  */
 export type Param7<F extends (...args: any) => any> = F extends (
   _0: any,
@@ -137,6 +159,8 @@ export type Param7<F extends (...args: any) => any> = F extends (
  * Extracts the eighth parameter type from a function type.
  * @template F - The function type.
  * @returns The parameter type of the function.
+ *
+ * @category Function
  */
 export type Param8<F extends (...args: any) => any> = F extends (
   _0: any,
@@ -156,6 +180,8 @@ export type Param8<F extends (...args: any) => any> = F extends (
  * Extracts the ninth parameter type from a function type.
  * @template F - The function type.
  * @returns The parameter type of the function.
+ *
+ * @category Function
  */
 export type Param9<F extends (...args: any) => any> = F extends (
   _0: any,
@@ -176,6 +202,8 @@ export type Param9<F extends (...args: any) => any> = F extends (
  * Extracts the tenth parameter type from a function type.
  * @template F - The function type.
  * @returns The parameter type of the function.
+ *
+ * @category Function
  */
 export type Param10<F extends (...args: any) => any> = F extends (
   _0: any,
@@ -198,6 +226,8 @@ export type Param10<F extends (...args: any) => any> = F extends (
  * Use the built-in {@link Parameters} for a tuple.
  * @template F - The function type.
  * @returns A union of the parameter types.
+ *
+ * @category Function
  */
 export type ParamArgs<F extends (...args: any) => any> = F extends (
   ...args: Array<infer P>
@@ -210,6 +240,8 @@ export type ParamArgs<F extends (...args: any) => any> = F extends (
  * Use {@link CtorParameters} for a tuple.
  * @template C - The constructor function type.
  * @returns A union of the constructor parameter types.
+ *
+ * @category Function
  */
 export type CtorParamArgs<C extends new (...args: any) => any> = C extends new (
   ...args: Array<infer P>
@@ -221,6 +253,8 @@ export type CtorParamArgs<C extends new (...args: any) => any> = C extends new (
  * Extracts the constructor parameters from a class constructor type.
  * @template C - The class constructor type.
  * @returns The constructor parameters as a tuple.
+ *
+ * @category Function
  */
 export type CtorParameters<C extends new (...args: any) => any> =
   C extends new (...args: infer P) => any ? P : never;
@@ -229,6 +263,8 @@ export type CtorParameters<C extends new (...args: any) => any> =
  * Extracts the first parameter type from a constructor function type.
  * @template C - The constructor function type.
  * @returns The parameter type of the constructor function.
+ *
+ * @category Function
  */
 export type CtorParam<C extends new (...args: any) => any> = CtorParam1<C>;
 
@@ -236,6 +272,8 @@ export type CtorParam<C extends new (...args: any) => any> = CtorParam1<C>;
  * Extracts the first parameter type from a constructor function type.
  * @template C - The constructor function type.
  * @returns The parameter type of the constructor function.
+ *
+ * @category Function
  */
 export type CtorParam1<C extends new (...args: any) => any> = C extends new (
   param: infer P,
@@ -248,6 +286,8 @@ export type CtorParam1<C extends new (...args: any) => any> = C extends new (
  * Extracts the type of the second constructor parameter from a given class.
  * @template C - The class type.
  * @returns The type of the second constructor parameter.
+ *
+ * @category Function
  */
 export type CtorParam2<C extends new (...args: any) => any> = C extends new (
   _0: any,
@@ -262,6 +302,8 @@ export type CtorParam2<C extends new (...args: any) => any> = C extends new (
  *
  * @template C - The constructor function type.
  * @returns The type of the third parameter of the constructor function, or `never` if it doesn't exist.
+ *
+ * @category Function
  */
 export type CtorParam3<C extends new (...args: any) => any> = C extends new (
   _0: any,
@@ -278,6 +320,8 @@ export type CtorParam3<C extends new (...args: any) => any> = C extends new (
  *
  * @template C - The constructor function type.
  * @returns The type of the fourth parameter of the constructor function, or `never` if it doesn't exist.
+ *
+ * @category Function
  */
 export type CtorParam4<C extends new (...args: any) => any> = C extends new (
   _0: any,
@@ -295,6 +339,8 @@ export type CtorParam4<C extends new (...args: any) => any> = C extends new (
  *
  * @template C - The constructor function type.
  * @returns The type of the fifth parameter of the constructor function, or `never` if it doesn't exist.
+ *
+ * @category Function
  */
 export type CtorParam5<C extends new (...args: any) => any> = C extends new (
   _0: any,
@@ -313,6 +359,8 @@ export type CtorParam5<C extends new (...args: any) => any> = C extends new (
  *
  * @template C - The constructor function type.
  * @returns The type of the sixth parameter of the constructor function, or `never` if it doesn't exist.
+ *
+ * @category Function
  */
 export type CtorParam6<C extends new (...args: any) => any> = C extends new (
   _0: any,
@@ -332,6 +380,8 @@ export type CtorParam6<C extends new (...args: any) => any> = C extends new (
  *
  * @template C - The constructor function type.
  * @returns The type of the seventh parameter of the constructor function, or `never` if it doesn't exist.
+ *
+ * @category Function
  */
 export type CtorParam7<C extends new (...args: any) => any> = C extends new (
   _0: any,
@@ -352,6 +402,8 @@ export type CtorParam7<C extends new (...args: any) => any> = C extends new (
  *
  * @template C - The constructor function type.
  * @returns The type of the eighth parameter of the constructor function, or `never` if it doesn't exist.
+ *
+ * @category Function
  */
 export type CtorParam8<C extends new (...args: any) => any> = C extends new (
   _0: any,
@@ -373,6 +425,8 @@ export type CtorParam8<C extends new (...args: any) => any> = C extends new (
  *
  * @template C - The constructor function type.
  * @returns The type of the ninth parameter of the constructor function, or `never` if it doesn't exist.
+ *
+ * @category Function
  */
 export type CtorParam9<C extends new (...args: any) => any> = C extends new (
   _0: any,
@@ -395,6 +449,8 @@ export type CtorParam9<C extends new (...args: any) => any> = C extends new (
  *
  * @template C - The constructor function type.
  * @returns The type of the tenth parameter of the constructor function, or `never` if it doesn't exist.
+ *
+ * @category Function
  */
 export type CtorParam10<C extends new (...args: any) => any> = C extends new (
   _0: any,
@@ -418,6 +474,8 @@ export type CtorParam10<C extends new (...args: any) => any> = C extends new (
  *
  * @template F - The function type to be promisified.
  * @returns A new function type that returns a Promise.
+ *
+ * @category Function
  */
 export type Promisify<F extends (...args: any) => any> = (
   ...args: Parameters<F>
@@ -429,6 +487,8 @@ export type Promisify<F extends (...args: any) => any> = (
  * @template F - A function type that returns a Promise.
  * @param args - The parameters of the function `F`.
  * @returns The resolved value type of the Promise returned by the function `F`.
+ *
+ * @category Function
  */
 export type Unpromisify<F extends (...args: any) => Promise<any>> = (
   ...args: Parameters<F>
@@ -439,6 +499,8 @@ export type Unpromisify<F extends (...args: any) => Promise<any>> = (
  * @template F - The type of the function.
  * @param args - The arguments of the function.
  * @returns The return type of the function, which can be either a direct value or a promise.
+ *
+ * @category Function
  */
 export type AsyncFunctionOrNot<
   F extends (...args: any[]) => PromiseOrAwaited<any>,

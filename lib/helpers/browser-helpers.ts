@@ -1,17 +1,23 @@
 /**
  * Represents the name of a CSS variable.
  * @typedef {`--${string}`} CssVarName
+ *
+ * @category Browser & CSS
  */
 export type CssVarName = `--${string}`;
 
 /**
  * Represents a CSS variable.
  * @typedef {`var(${CssVarName})`} CssVar
+ *
+ * @category Browser & CSS
  */
 export type CssVar = `var(${CssVarName})`;
 
 /**
  * Represents the available CSS length units.
+ *
+ * @category Browser & CSS
  */
 export type CssLengthUnits =
   | 'px'
@@ -32,6 +38,8 @@ export type CssLengthUnits =
 /**
  * Represents the basic CSS values that can be used in stylesheets.
  * These values include 'initial', 'inherit', and 'unset'.
+ *
+ * @category Browser & CSS
  */
 export type CssBasicValues = 'initial' | 'inherit' | 'unset';
 
@@ -44,6 +52,8 @@ type CssLengthType = CssLengthUnits | string | number | never;
 /**
  * Represents a CSS length value with type safety.
  * @template T - The type of the CSS length unit.
+ *
+ * @category Browser & CSS
  */
 export type CssLength<T extends CssLengthType = never> =
   | 'auto'
@@ -60,18 +70,24 @@ export type CssLength<T extends CssLengthType = never> =
 /**
  * Represents a pair of CSS lengths of the same type.
  * @template T - The type of CSS length.
+ *
+ * @category Browser & CSS
  */
 export type CssTwoLengths<T extends CssLengthType> =
   `${CssLength<T>} ${CssLength<T>}`;
 /**
  * Represents a CSS property value consisting of four lengths of type T.
  * @template T - The type of the CSS length.
+ *
+ * @category Browser & CSS
  */
 export type CssFourLengths<T extends CssLengthType> =
   `${CssLength<T>} ${CssLength<T>} ${CssLength<T>} ${CssLength<T>}`;
 
 /**
  * Represents the available operators for CSS calc() function.
+ *
+ * @category Browser & CSS
  */
 export type CssCalcOperator = '+' | '-' | '*' | '/';
 /**
@@ -89,6 +105,8 @@ type CssCalcOperationBase = `${CssCalcOperator} ${CssCalcOperationValue}`;
 /**
  * Represents a CSS simple calculation operation.
  * It can be either a single operation or a combination of two operations.
+ *
+ * @category Browser & CSS
  */
 export type CssSimpleCalcOperation =
   | `calc(${CssCalcOperationValue} ${CssCalcOperationBase})`
@@ -97,12 +115,16 @@ export type CssSimpleCalcOperation =
 /**
  * Represents a CSS generic calc operation.
  * The operation is defined as a string wrapped in the `calc()` function.
+ *
+ * @category Browser & CSS
  */
 export type CssGenericCalcOperation = `calc(${string})`;
 
 /**
  * Represents a CSS color in hexadecimal format (`#rgb`, `#rgba`, `#rrggbb`, `#rrggbbaa`).
  * Digits are not validated: a full hex-digit union exceeds TypeScript's union size limit.
+ *
+ * @category Browser & CSS
  */
 export type CssColorHex = `#${string}`;
 
@@ -135,6 +157,8 @@ type PercentOrVar = `${number | CssGenericCalcOperation}%` | CssVar;
  * const color4: CssColorRgb = 'rgb(255, 0, 0 / 0.5)';
  *
  * @typedef CssColorRgb
+ *
+ * @category Browser & CSS
  */
 export type CssColorRgb =
   | `rgb(${`${NumberOrVar}, ${NumberOrVar}, ${NumberOrVar}` | `${NumberOrVar} ${NumberOrVar} ${NumberOrVar}` | `${CssVar}`})`
@@ -144,9 +168,11 @@ export type CssColorRgb =
  * Represents a CSS color value in HSL or HWB format.
  *
  * @typedef {string} CssColorHslHwb
- * @description The color value can be in the following formats:
+ * The color value can be in the following formats:
  * - `hsl(hue, saturation, lightness)` or `hsl(hue saturation lightness)` or `hsl(var(--css-variable))`
  * - `hsl(hue, saturation, lightness / alpha)`
+ *
+ * @category Browser & CSS
  */
 export type CssColorHslHwb =
   | `hsl(${`${NumberOrVar}, ${PercentOrVar}, ${PercentOrVar}` | `${NumberOrVar} ${PercentOrVar} ${PercentOrVar}` | `${CssVar}`})`
@@ -154,6 +180,8 @@ export type CssColorHslHwb =
 
 /**
  * Represents a CSS color in the Lab color space.
+ *
+ * @category Browser & CSS
  */
 export type CssColorLab =
   | `lab(${`${PercentOrVar}, ${NumberOrVar}, ${NumberOrVar}` | `${PercentOrVar} ${NumberOrVar} ${NumberOrVar}` | `${CssVar}`})`
@@ -161,6 +189,8 @@ export type CssColorLab =
 
 /**
  * Represents the system colors available for CSS styling in a browser.
+ *
+ * @category Browser & CSS
  */
 export type CssSystemColors =
   | 'ActiveBorder'
@@ -173,6 +203,8 @@ export type CssSystemColors =
 
 /**
  * Represents a list of CSS named colors.
+ *
+ * @category Browser & CSS
  */
 export type CssNamedColors =
   | 'transparent'
@@ -240,6 +272,8 @@ type CssColorBase =
 /**
  * Represents a CSS color value.
  * It can be a base color, a color function, or a color mixing function.
+ *
+ * @category Browser & CSS
  */
 export type CssColor =
   | CssColorBase
