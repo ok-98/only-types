@@ -1,5 +1,11 @@
 # only-types
 
+## 2.0.1
+
+### Patch Changes
+
+- a30a21a: Fix `DeepReadonly` breaking functions, `Date`, `Map` and `Set`, and `RemoveFunctions`/`RemoveValues` mishandling optional and nullable methods. Correct JSDoc and add examples.
+
 ## 2.0.0
 
 ### Major Changes
