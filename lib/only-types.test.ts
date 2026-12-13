@@ -5,6 +5,7 @@ import type {
   CssColorHex,
   CssLength,
   CssTwoLengths,
+  DeepReadonly,
   NotPromise,
   PrimitiveNullish,
   RemoveFunctions,
@@ -27,6 +28,19 @@ export type Tests = [
   Expect<Equal<ArrayElement<string[]>, string>>,
   Expect<Equal<ArrayElement<readonly string[]>, string>>,
   Expect<Equal<PrimitiveNullish, number | string | boolean | bigint | symbol | null | undefined>>,
+  // DeepReadonly leaves functions and built-ins usable
+  Expect<Equal<DeepReadonly<() => number>, () => number>>,
+  Expect<Equal<DeepReadonly<{ f: () => 1 }>, { readonly f: () => 1 }>>,
+  Expect<Equal<DeepReadonly<Date>, Date>>,
+  Expect<Equal<DeepReadonly<Map<string, { a: 1 }>>, ReadonlyMap<string, { readonly a: 1 }>>>,
+  Expect<Equal<DeepReadonly<Set<{ a: 1 }>>, ReadonlySet<{ readonly a: 1 }>>>,
+  Expect<Equal<DeepReadonly<[1, { a: 2 }]>, readonly [1, { readonly a: 2 }]>>,
+  Expect<Equal<DeepReadonly<{ u?: { x: number } }>, { readonly u?: { readonly x: number } }>>,
+  // optional and nullable methods count as functions; other properties are untouched
+  Expect<Equal<keyof RemoveFunctions<{ a: number; f?: () => void; g: (() => void) | null }>, 'a'>>,
+  Expect<Equal<keyof RemoveValues<{ a: number; f?: () => void; g: (() => void) | null }>, 'f' | 'g'>>,
+  Expect<Equal<keyof RemoveFunctions<{ n: null; u?: undefined; y: any; m: string | (() => void) }>, 'n' | 'u' | 'y' | 'm'>>,
+  Expect<Equal<keyof RemoveValues<{ n: null; u?: undefined; m: string | (() => void) }>, never>>,
 ];
 
 export const cssLengthOk: Array<CssLength<'px'>> = ['auto', 'inherit', 0, '10px'];

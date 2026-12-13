@@ -61,6 +61,13 @@ export type NonEmptyArray<T> = ArrayWithAtLeast1<T>;
  * Represents an array type with at least one element.
  * @template T - The type of the array elements.
  *
+ * @example
+ * ```ts
+ * const ok: ArrayWithAtLeast1<number> = [1, 2];
+ * // @ts-expect-error too few elements
+ * const bad: ArrayWithAtLeast1<number> = [];
+ * ```
+ *
  * @category Collection
  */
 export type ArrayWithAtLeast1<T> = [T, ...T[]];
@@ -68,6 +75,13 @@ export type ArrayWithAtLeast1<T> = [T, ...T[]];
 /**
  * Represents an array with at least two elements of type T.
  * @template T The type of elements in the array.
+ *
+ * @example
+ * ```ts
+ * const ok: ArrayWithAtLeast2<number> = [1, 2, 3];
+ * // @ts-expect-error too few elements
+ * const bad: ArrayWithAtLeast2<number> = [1];
+ * ```
  *
  * @category Collection
  */
@@ -77,6 +91,13 @@ export type ArrayWithAtLeast2<T> = [T, ...ArrayWithAtLeast1<T>];
  * Represents an array with at least three elements of type T.
  * @template T The type of elements in the array.
  *
+ * @example
+ * ```ts
+ * const ok: ArrayWithAtLeast3<number> = [1, 2, 3, 4];
+ * // @ts-expect-error too few elements
+ * const bad: ArrayWithAtLeast3<number> = [1, 2];
+ * ```
+ *
  * @category Collection
  */
 export type ArrayWithAtLeast3<T> = [T, ...ArrayWithAtLeast2<T>];
@@ -84,6 +105,13 @@ export type ArrayWithAtLeast3<T> = [T, ...ArrayWithAtLeast2<T>];
 /**
  * Represents an array with at least four elements of type T.
  * @template T The type of elements in the array.
+ *
+ * @example
+ * ```ts
+ * const ok: ArrayWithAtLeast4<number> = [1, 2, 3, 4, 5];
+ * // @ts-expect-error too few elements
+ * const bad: ArrayWithAtLeast4<number> = [1, 2, 3];
+ * ```
  *
  * @category Collection
  */

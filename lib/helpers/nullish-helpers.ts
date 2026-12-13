@@ -37,6 +37,11 @@ export type Optional<T> = T | Nullish;
  * @template T - The type to extract optional keys from.
  * @returns The optional keys of the given type.
  *
+ * @example
+ * ```ts
+ * type Keys = OptionalKeys<{ id: number; name?: string }>; // 'name'
+ * ```
+ *
  * @category Nullish
  */
 export type OptionalKeys<T> = {
@@ -50,8 +55,12 @@ export type OptionalKeys<T> = {
  * Get the required keys of a given type.
  *
  * @template T - The type to calculate the required keys for.
- * @param {T} - The type to calculate the required keys for.
- * @returns {U} - The required keys of the given type.
+ * @returns A union of the required keys.
+ *
+ * @example
+ * ```ts
+ * type Keys = RequiredKeys<{ id: number; name?: string }>; // 'id'
+ * ```
  *
  * @category Nullish
  */

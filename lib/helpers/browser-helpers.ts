@@ -1,15 +1,11 @@
 /**
  * Represents the name of a CSS variable.
- * @typedef {`--${string}`} CssVarName
- *
  * @category Browser & CSS
  */
 export type CssVarName = `--${string}`;
 
 /**
  * Represents a CSS variable.
- * @typedef {`var(${CssVarName})`} CssVar
- *
  * @category Browser & CSS
  */
 export type CssVar = `var(${CssVarName})`;
@@ -51,7 +47,23 @@ type CssLengthType = CssLengthUnits | string | number | never;
 
 /**
  * Represents a CSS length value with type safety.
+ *
+ * The type argument selects what is allowed besides `auto`, `0` and {@link CssBasicValues}:
+ * - none: nothing else
+ * - a unit such as `'px'`: `${number}px`
+ * - `number`: any number
+ * - `string`: a CSS variable (not any string)
+ *
  * @template T - The type of the CSS length unit.
+ *
+ * @example
+ * ```ts
+ * const width: CssLength<'px'> = '10px';
+ * const order: CssLength<number> = 3;
+ * const gap: CssLength<string> = 'var(--gap)';
+ * // @ts-expect-error wrong unit
+ * const bad: CssLength<'px'> = '10em';
+ * ```
  *
  * @category Browser & CSS
  */
@@ -150,13 +162,13 @@ type PercentOrVar = `${number | CssGenericCalcOperation}%` | CssVar;
  * - `rgb(NumberOrVar, NumberOrVar, NumberOrVar / NumberOrVar)`
  *
  * @example
+ * ```ts
  * // Valid `CssColorRgb` values
  * const color1: CssColorRgb = 'rgb(255, 0, 0)';
  * const color2: CssColorRgb = 'rgb(255 0 0)';
  * const color3: CssColorRgb = 'rgb(var(--primary-color))';
  * const color4: CssColorRgb = 'rgb(255, 0, 0 / 0.5)';
- *
- * @typedef CssColorRgb
+ * ```
  *
  * @category Browser & CSS
  */
@@ -165,12 +177,11 @@ export type CssColorRgb =
   | `rgb(${`${NumberOrVar}, ${NumberOrVar}, ${NumberOrVar}` | `${NumberOrVar} ${NumberOrVar} ${NumberOrVar}` | `${CssVar}`} / ${NumberOrVar})`;
 
 /**
- * Represents a CSS color value in HSL or HWB format.
+ * Represents a CSS color in HSL format. `hwb()` is not covered, despite the name.
  *
- * @typedef {string} CssColorHslHwb
  * The color value can be in the following formats:
  * - `hsl(hue, saturation, lightness)` or `hsl(hue saturation lightness)` or `hsl(var(--css-variable))`
- * - `hsl(hue, saturation, lightness / alpha)`
+ * - any of the above with `/ alpha`
  *
  * @category Browser & CSS
  */
@@ -203,6 +214,8 @@ export type CssSystemColors =
 
 /**
  * Represents a list of CSS named colors.
+ *
+ * The listed names drive autocomplete; any other string is accepted too.
  *
  * @category Browser & CSS
  */
@@ -272,6 +285,16 @@ type CssColorBase =
 /**
  * Represents a CSS color value.
  * It can be a base color, a color function, or a color mixing function.
+ *
+ * Accepts any string, because {@link CssNamedColors} includes `string`.
+ * Use it for autocomplete and intent, not validation.
+ *
+ * @example
+ * ```ts
+ * const hex: CssColor = '#ff0000';
+ * const themed: CssColor = 'var(--primary)';
+ * const mixed: CssColor = 'color-mix(in srgb, red 50%, blue)';
+ * ```
  *
  * @category Browser & CSS
  */
